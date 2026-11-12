@@ -53,6 +53,8 @@ OWN_SIDEBAR_ROUTES = [
 	"angola-hr-dashboard",
 	"isoft-location-manager",
 	"command-center",
+	"command-center-site",
+	"business-assistant",
 	"intelize-dashboard",
 	"fe-angola-dashboard",
 ]

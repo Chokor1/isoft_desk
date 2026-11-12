@@ -46,6 +46,9 @@ class TestNavigation(unittest.TestCase):
 
 		self.assertIn("isoft-invenza", HIDDEN_ROUTES)
 		self.assertIn("posapp", HIDDEN_ROUTES)
+		# Full-screen app pages with their own chrome (site detail, assistant).
+		self.assertIn("command-center-site", HIDDEN_ROUTES)
+		self.assertIn("business-assistant", HIDDEN_ROUTES)
 
 	def test_forms_collapse_the_sidebar(self):
 		from isoft_desk.navigation import RAIL_ROUTES
