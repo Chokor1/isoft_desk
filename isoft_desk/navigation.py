@@ -57,6 +57,7 @@ OWN_SIDEBAR_ROUTES = [
 	"business-assistant",
 	"intelize-dashboard",
 	"fe-angola-dashboard",
+	"shopify-catalogue",
 ]
 
 # Routes where the desk sidebar is hidden: full-screen POS plus the pages above.
