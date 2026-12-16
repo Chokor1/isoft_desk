@@ -59,6 +59,7 @@ OWN_SIDEBAR_ROUTES = [
 	"fe-angola-dashboard",
 	"shopify-catalogue",
 	"expense-ai-center",
+	"transfer-hub",
 ]
 
 # Routes where the desk sidebar is hidden: full-screen POS plus the pages above.
