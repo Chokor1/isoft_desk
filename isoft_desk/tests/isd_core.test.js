@@ -214,3 +214,13 @@ test('active_section: the last section whose top has passed the line', () => {
 	assert.strictEqual(core.active_section([400, 900, 1500], 1200), 1);
 	assert.strictEqual(core.active_section([400, 900, 1500], 5000), 2);
 });
+
+test('in_season includes both days and needs both dates', () => {
+	const season = { from: '2026-12-01', to: '2027-01-06' };
+	assert.strictEqual(core.in_season(season, '2026-11-30'), false);
+	assert.strictEqual(core.in_season(season, '2026-12-01'), true);
+	assert.strictEqual(core.in_season(season, '2027-01-06'), true);
+	assert.strictEqual(core.in_season(season, '2027-01-07'), false);
+	assert.strictEqual(core.in_season({ from: '2026-12-01', to: null }, '2026-12-02'), false);
+	assert.strictEqual(core.in_season(null, '2026-12-02'), false);
+});

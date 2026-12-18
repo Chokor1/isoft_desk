@@ -793,3 +793,7 @@ Every DocType's form (`Form` route, body class `isd-form`), Isoft apps' included
 - **Don't** fill the module page chart's areas or give it more than one accent-coloured series. A query or script report's chart keeps its own colours and type.
 - **Don't** restyle the dark vault from this app, or move, resize or re-animate any part of the vault in the light variant. Change colours only. The glow-centring repair (same breath, translate kept) is the one change that reaches both vaults.
 - **Don't** draw an outline or ring on a clicked sidebar or menu control. Keyboard focus shows as the hover background.
+
+## Christmas mode
+
+Seasonal layer switched on in Isoft Desk Settings (Enable Christmas Mode + From/To Date, both days included; the browser compares today, so cached boot payloads still start and stop on the day). Desk: three-depth snow behind the sidebar labels, a winter village (decorated tree centred so the 60px rail keeps it) in the space the module list leaves free above the company foot, a Santa hat on the logo, a string of lights hanging under the top bar whose two bulb sets cross-fade over 3.2s. Login vault: the same snow and lights, and a wide village split across the two doors so it leaves with them when they open. All art is authored SVG in `public/images/christmas/` (light and dark variants), motion is transform/opacity only, `prefers-reduced-motion` stops snow and holds the lights lit, print hides it.

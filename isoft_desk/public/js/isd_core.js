@@ -176,9 +176,14 @@
 		return active;
 	}
 
+	// is today (YYYY-MM-DD) inside the season? Both days are included
+	function in_season(season, today) {
+		return !!(season && season.from && season.to && today >= season.from && today <= season.to);
+	}
+
 	return {
 		route_mode, find_active, filter_groups, landing_workspace, theme_to_remember, direct_item,
 		fullscreen_toggle, effective_route, filter_chips,
-		form_summary, section_links, active_section,
+		form_summary, section_links, active_section, in_season,
 	};
 });

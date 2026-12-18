@@ -18,7 +18,8 @@ def boot_session(bootinfo):
 
 def _boot_session(bootinfo):
 	user = frappe.session.user
-	if not is_active_for(user, frappe.get_roles(user), get_settings()):
+	settings = get_settings()
+	if not is_active_for(user, frappe.get_roles(user), settings):
 		bootinfo.isoft_desk = {"active": False}
 		return
 
@@ -28,4 +29,5 @@ def _boot_session(bootinfo):
 		"rail_routes": RAIL_ROUTES,
 		"hidden_routes": HIDDEN_ROUTES,
 		"count_workspaces": workspaces_with_counts(),
+		"christmas": settings.get("christmas"),
 	}

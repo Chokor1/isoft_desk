@@ -201,6 +201,7 @@ app_include_js = [
 	"/assets/isoft_desk/js/isd_list.js",
 	"/assets/isoft_desk/js/isd_form.js",
 	"/assets/isoft_desk/js/isd_report.js",
+	"/assets/isoft_desk/js/isd_christmas.js",
 ]
 app_include_css = [
 	"/assets/isoft_desk/css/isd_tokens.css",
@@ -213,8 +214,12 @@ app_include_css = [
 	"/assets/isoft_desk/css/isd_views.css",
 	# the loading screen is styled for every user: it paints before boot
 	"/assets/isoft_desk/css/isd_loader.css",
+	"/assets/isoft_desk/css/isd_christmas.css",
 ]
 
 # Login page: light or dark from the last desk session in this browser.
 update_website_context = ["isoft_desk.login_theme.update_website_context"]
-web_include_css = ["/assets/isoft_desk/css/isd_login.css"]
+web_include_css = [
+	"/assets/isoft_desk/css/isd_login.css",
+	"/assets/isoft_desk/css/isd_christmas.css",
+]

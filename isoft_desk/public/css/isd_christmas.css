@@ -1,0 +1,224 @@
+/* ISOFT Desk, Christmas mode: snow, village and lights on the desk shell and on the
+   login vault. Everything hangs on html[data-isd-christmas], set only between the
+   two dates in Isoft Desk Settings (isd_christmas.js, login_theme.py).
+
+   Motion is transform and opacity on a few tiled layers, so the compositor does it
+   all and a hidden tab costs nothing. */
+
+html[data-isd-christmas] {
+	--isd-xmas: url("/assets/isoft_desk/images/christmas/scene_light.svg");
+	--isd-xmas-wide: url("/assets/isoft_desk/images/christmas/scene_wide_light.svg");
+	--isd-snow-far: url("/assets/isoft_desk/images/christmas/snow_far_light.svg");
+	--isd-snow-mid: url("/assets/isoft_desk/images/christmas/snow_mid_light.svg");
+	--isd-snow-near: url("/assets/isoft_desk/images/christmas/snow_near_light.svg");
+	--isd-xmas-sky: #d6eaf7;
+	--isd-xmas-drift: #ffffff; /* the snow in front, same as the scene's last hill */
+}
+
+html[data-isd-christmas="desk"][data-theme="dark"],
+html[data-isd-christmas="login"]:not([data-isd-login="light"]) {
+	--isd-xmas: url("/assets/isoft_desk/images/christmas/scene_dark.svg");
+	--isd-xmas-wide: url("/assets/isoft_desk/images/christmas/scene_wide_dark.svg");
+	--isd-snow-far: url("/assets/isoft_desk/images/christmas/snow_far_dark.svg");
+	--isd-snow-mid: url("/assets/isoft_desk/images/christmas/snow_mid_dark.svg");
+	--isd-snow-near: url("/assets/isoft_desk/images/christmas/snow_near_dark.svg");
+	--isd-xmas-sky: #123049;
+	--isd-xmas-drift: #22384a;
+}
+
+/* ---- snow: three depths, each a seamless tile sliding down by its own height ---- */
+html[data-isd-christmas] .isd-snow {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+html[data-isd-christmas] .isd-snow i {
+	position: absolute;
+	inset: calc(var(--fall) * -1) -12px 0;
+	background: var(--flakes) 0 0 / var(--across) var(--fall);
+	animation: isd-snowfall var(--pace) linear infinite;
+}
+
+html[data-isd-christmas] .isd-snow i:nth-child(1) {
+	--flakes: var(--isd-snow-far);
+	--across: 170px;
+	--fall: 290px;
+	--pace: 34s;
+}
+
+html[data-isd-christmas] .isd-snow i:nth-child(2) {
+	--flakes: var(--isd-snow-mid);
+	--across: 210px;
+	--fall: 370px;
+	--pace: 27s;
+}
+
+html[data-isd-christmas] .isd-snow i:nth-child(3) {
+	--flakes: var(--isd-snow-near);
+	--across: 260px;
+	--fall: 470px;
+	--pace: 23s;
+}
+
+/* a slight drift that comes back to where it began, so the loop has no seam */
+@keyframes isd-snowfall {
+	0% { transform: translate3d(0, 0, 0); }
+	25% { transform: translate3d(9px, calc(var(--fall) * 0.25), 0); }
+	50% { transform: translate3d(0, calc(var(--fall) * 0.5), 0); }
+	75% { transform: translate3d(-9px, calc(var(--fall) * 0.75), 0); }
+	100% { transform: translate3d(0, var(--fall), 0); }
+}
+
+/* ---- lights: wire and bulbs, then two sets of lit bulbs trading places ---- */
+html[data-isd-christmas] .isd-lights {
+	position: absolute;
+	height: 24px;
+	background: url("/assets/isoft_desk/images/christmas/lights.svg") 0 0 / auto 100% repeat-x;
+	pointer-events: none;
+}
+
+html[data-isd-christmas] .isd-lights i {
+	position: absolute;
+	inset: 0;
+	background: url("/assets/isoft_desk/images/christmas/lights_a.svg") 0 0 / auto 100% repeat-x;
+	animation: isd-glow 3.2s ease-in-out infinite alternate;
+}
+
+html[data-isd-christmas] .isd-lights i + i {
+	background-image: url("/assets/isoft_desk/images/christmas/lights_b.svg");
+	animation-direction: alternate-reverse;
+}
+
+@keyframes isd-glow {
+	from { opacity: 0.1; }
+	to { opacity: 1; }
+}
+
+/* ---- desk: sidebar ---- */
+/* behind the labels, in front of the panel (the sidebar is its own stacking context) */
+html[data-isd-christmas="desk"] .isd-sidebar .isd-snow {
+	z-index: -1;
+}
+
+/* the list keeps its own height and the village takes what is left: on a short
+   screen or a long list it shrinks to nothing before the list has to scroll */
+html[data-isd-christmas="desk"] .isd-sidebar .isd-scroll {
+	flex: 0 1 auto;
+}
+
+html[data-isd-christmas="desk"] .isd-village {
+	flex: 1 1 0;
+	min-height: 0;
+	background: var(--isd-xmas) center bottom / 300px 150px no-repeat,
+		linear-gradient(to top, var(--isd-xmas-sky), transparent 240px);
+	/* where the space is too short for the whole tree, it fades out instead of being cut */
+	-webkit-mask-image: linear-gradient(transparent, #000 28px);
+	mask-image: linear-gradient(transparent, #000 28px);
+	pointer-events: none;
+}
+
+/* the drift in front runs on into the foot */
+html[data-isd-christmas="desk"] .isd-sidebar .isd-foot {
+	position: relative;
+	border-top-color: transparent;
+	background: var(--isd-xmas-drift);
+}
+
+html[data-isd-christmas="desk"] .isd-brand-link {
+	position: relative;
+}
+
+html[data-isd-christmas] .isd-brand-link::before {
+	content: "";
+	position: absolute;
+	background: url("/assets/isoft_desk/images/christmas/hat.svg") center / contain no-repeat;
+	pointer-events: none;
+}
+
+html[data-isd-christmas="desk"] .isd-brand-link::before {
+	left: -8px;
+	top: -10px;
+	width: 20px;
+	height: 15px;
+	transform: rotate(-14deg);
+}
+
+/* ---- desk: top bar ---- */
+/* hangs from the bar's lower edge into the gap above the page title */
+html[data-isd-christmas="desk"] .navbar .isd-lights {
+	top: 100%;
+	left: var(--isd-side-w, 0);
+	right: 0;
+	height: 18px;
+}
+
+/* full-screen Isoft pages keep their own look */
+html[data-isd-christmas="desk"] body.isd-hidden .navbar .isd-lights {
+	display: none;
+}
+
+@media (max-width: 991.98px) {
+	html[data-isd-christmas="desk"] .navbar .isd-lights {
+		left: 0;
+	}
+}
+
+/* ---- login vault ---- */
+html[data-isd-christmas="login"] .isd-xmas-air {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	pointer-events: none;
+	transition: opacity 0.9s ease;
+}
+
+/* the doors open onto the desk's loading screen, which has no snow */
+html[data-isd-christmas="login"] .vault-open .isd-xmas-air {
+	opacity: 0;
+}
+
+html[data-isd-christmas="login"] .isd-lights {
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 34px;
+}
+
+/* one picture across both doors, its middle on the seam (the doors are 50.5% wide
+   and overlap, so the seam sits 0.99% in from each door's edge) */
+html[data-isd-christmas="login"] .isd-xmas-village {
+	--isd-wide: max(200%, 1200px);
+	position: absolute;
+	bottom: 0;
+	width: var(--isd-wide);
+	aspect-ratio: 1600 / 300;
+	background: var(--isd-xmas-wide) center bottom / 100% 100% no-repeat;
+	pointer-events: none;
+}
+
+html[data-isd-christmas="login"] .vault-door.left .isd-xmas-village {
+	right: calc(var(--isd-wide) / -2 + 0.99%);
+}
+
+html[data-isd-christmas="login"] .vault-door.right .isd-xmas-village {
+	left: calc(var(--isd-wide) / -2 + 0.99%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html[data-isd-christmas] .isd-snow i,
+	html[data-isd-christmas] .isd-lights i {
+		animation: none;
+	}
+
+	html[data-isd-christmas] .isd-lights i {
+		opacity: 0.75;
+	}
+}
+
+@media print {
+	html[data-isd-christmas] :is(.isd-snow, .isd-lights, .isd-village) {
+		display: none;
+	}
+}

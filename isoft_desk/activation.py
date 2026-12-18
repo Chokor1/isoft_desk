@@ -25,9 +25,21 @@ def get_settings():
 		"rollout": doc.rollout or "Everyone",
 		"pilot_users": [row.user for row in doc.pilot_users],
 		"pilot_roles": [row.role for row in doc.pilot_roles],
+		"christmas": _christmas_dates(doc),
 	}
 	frappe.cache().set_value(SETTINGS_CACHE_KEY, settings)
 	return settings
+
+
+def _christmas_dates(doc):
+	"""The season's first and last day as text, or None when the mode is off.
+
+	Only the dates travel: the browser decides whether today is inside them, so
+	a boot payload cached before the season still starts and ends on the day.
+	doc.get: a site updated but not migrated yet has no such fields."""
+	if not (doc.get("christmas_enabled") and doc.get("christmas_from") and doc.get("christmas_to")):
+		return None
+	return {"from": str(doc.get("christmas_from")), "to": str(doc.get("christmas_to"))}
 
 
 def clear_settings_cache():

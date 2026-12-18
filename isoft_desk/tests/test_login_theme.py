@@ -10,9 +10,9 @@ def settings(enabled):
 
 
 class TestLoginTheme(unittest.TestCase):
-	def run_hook(self, path, enabled, head_html=None, template=None):
+	def run_hook(self, path, enabled, head_html=None, template=None, christmas=None):
 		original = login_theme.get_settings
-		login_theme.get_settings = lambda: settings(enabled)
+		login_theme.get_settings = lambda: dict(settings(enabled), christmas=christmas)
 		try:
 			if template is None:
 				template = "www/login.html" if path == "login" else "www/%s.html" % path
@@ -37,3 +37,12 @@ class TestLoginTheme(unittest.TestCase):
 
 	def test_other_website_pages_untouched(self):
 		self.assertIsNone(self.run_hook("about", 1))
+
+	def test_christmas_dates_reach_the_login_page(self):
+		season = {"from": "2026-12-01", "to": "2027-01-06"}
+		values = self.run_hook("login", 1, christmas=season)
+		self.assertIn('{"from": "2026-12-01", "to": "2027-01-06"}', values["head_html"])
+		self.assertIn("data-isd-christmas", values["head_html"])
+
+	def test_no_christmas_script_when_the_mode_is_off(self):
+		self.assertNotIn("data-isd-christmas", self.run_hook("login", 1)["head_html"])
