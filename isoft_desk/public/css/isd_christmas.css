@@ -1,5 +1,5 @@
-/* ISOFT Desk, Christmas mode: snow, village and lights on the desk shell and on the
-   login vault. Everything hangs on html[data-isd-christmas], set only between the
+/* ISOFT Desk, Christmas mode: snow and a village in the desk sidebar; snow, village
+   and lights on the login vault. Everything hangs on html[data-isd-christmas], set only between the
    two dates in Isoft Desk Settings (isd_christmas.js, login_theme.py).
 
    Motion is transform and opacity on a few tiled layers, so the compositor does it
@@ -143,26 +143,6 @@ html[data-isd-christmas="desk"] .isd-brand-link::before {
 	width: 20px;
 	height: 15px;
 	transform: rotate(-14deg);
-}
-
-/* ---- desk: top bar ---- */
-/* hangs from the bar's lower edge into the gap above the page title */
-html[data-isd-christmas="desk"] .navbar .isd-lights {
-	top: 100%;
-	left: var(--isd-side-w, 0);
-	right: 0;
-	height: 18px;
-}
-
-/* full-screen Isoft pages keep their own look */
-html[data-isd-christmas="desk"] body.isd-hidden .navbar .isd-lights {
-	display: none;
-}
-
-@media (max-width: 991.98px) {
-	html[data-isd-christmas="desk"] .navbar .isd-lights {
-		left: 0;
-	}
 }
 
 /* ---- login vault ---- */

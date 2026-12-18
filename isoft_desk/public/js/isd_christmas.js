@@ -1,4 +1,4 @@
-// Christmas mode: snow, a winter village and lights on the desk shell between the
+// Christmas mode: snow and a winter village in the desk sidebar between the
 // two dates in Isoft Desk Settings. This only adds and removes the layers;
 // isd_christmas.css draws and moves them, so nothing runs on a timer here.
 (function () {
@@ -26,7 +26,6 @@
 		add('<div class="isd-snow" aria-hidden="true"><i></i><i></i><i></i></div>', ($el) => $el.prependTo(".isd-sidebar"));
 		// takes only the height the module list leaves free (flex), so it never sits behind a label
 		add('<div class="isd-village" aria-hidden="true"></div>', ($el) => $el.insertBefore(".isd-sidebar .isd-foot"));
-		add('<div class="isd-lights" aria-hidden="true"><i></i><i></i></div>', ($el) => $el.appendTo($(".navbar").first()));
 	}
 
 	// isd_shell.js draws the sidebar on the same event, registered before this one
