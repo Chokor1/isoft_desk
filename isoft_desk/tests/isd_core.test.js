@@ -224,3 +224,16 @@ test('in_season includes both days and needs both dates', () => {
 	assert.strictEqual(core.in_season({ from: '2026-12-01', to: null }, '2026-12-02'), false);
 	assert.strictEqual(core.in_season(null, '2026-12-02'), false);
 });
+
+test('in_season with MM-DD comes back every year, also over the new year', () => {
+	const december = { from: '12-01', to: '12-31' };
+	assert.strictEqual(core.in_season(december, '2026-11-30'), false);
+	assert.strictEqual(core.in_season(december, '2026-12-01'), true);
+	assert.strictEqual(core.in_season(december, '2031-12-31'), true);
+	assert.strictEqual(core.in_season(december, '2027-01-01'), false);
+	const over = { from: '12-15', to: '01-06' };
+	assert.strictEqual(core.in_season(over, '2026-12-20'), true);
+	assert.strictEqual(core.in_season(over, '2027-01-06'), true);
+	assert.strictEqual(core.in_season(over, '2027-01-07'), false);
+	assert.strictEqual(core.in_season(over, '2027-12-14'), false);
+});

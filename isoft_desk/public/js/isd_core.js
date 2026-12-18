@@ -176,9 +176,18 @@
 		return active;
 	}
 
-	// is today (YYYY-MM-DD) inside the season? Both days are included
+	// is today (YYYY-MM-DD) inside the season? Both days are included. MM-DD dates
+	// come back every year (and may run over the new year); full dates once.
+	// login_theme.py CHRISTMAS_SCRIPT repeats this for the login page.
 	function in_season(season, today) {
-		return !!(season && season.from && season.to && today >= season.from && today <= season.to);
+		if (!season || !season.from || !season.to || !today) return false;
+		if (season.from.length === 5) {
+			const day = today.slice(5);
+			return season.from <= season.to
+				? day >= season.from && day <= season.to
+				: day >= season.from || day <= season.to;
+		}
+		return today >= season.from && today <= season.to;
 	}
 
 	return {

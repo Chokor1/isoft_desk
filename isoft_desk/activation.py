@@ -31,14 +31,21 @@ def get_settings():
 	return settings
 
 
+# the season when no dates are set: month-day, so it comes back every year
+DEFAULT_CHRISTMAS = {"from": "12-01", "to": "12-31"}
+
+
 def _christmas_dates(doc):
-	"""The season's first and last day as text, or None when the mode is off.
+	"""The season's first and last day as text, or None when the mode is off:
+	YYYY-MM-DD for a season set by date, MM-DD for the yearly default.
 
 	Only the dates travel: the browser decides whether today is inside them, so
 	a boot payload cached before the season still starts and ends on the day.
 	doc.get: a site updated but not migrated yet has no such fields."""
-	if not (doc.get("christmas_enabled") and doc.get("christmas_from") and doc.get("christmas_to")):
+	if not doc.get("christmas_enabled"):
 		return None
+	if not (doc.get("christmas_from") and doc.get("christmas_to")):
+		return dict(DEFAULT_CHRISTMAS)
 	return {"from": str(doc.get("christmas_from")), "to": str(doc.get("christmas_to"))}
 
 

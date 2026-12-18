@@ -26,7 +26,11 @@ EARLY_SCRIPT = """<script>(function () {
 CHRISTMAS_SCRIPT = """<script>(function (season) {
 	var now = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
 	var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
-	if (today < season.from || today > season.to) return;
+	if (season.from.length === 5) {
+		// MM-DD: every year, as isd_core.in_season
+		var day = today.slice(5);
+		if (season.from <= season.to ? day < season.from || day > season.to : day < season.from && day > season.to) return;
+	} else if (today < season.from || today > season.to) return;
 	document.documentElement.setAttribute("data-isd-christmas", "login");
 	document.addEventListener("DOMContentLoaded", function () {
 		var vault = document.querySelector(".isoft-vault");

@@ -11,14 +11,14 @@
   {"fieldname": "pilot_users", "fieldtype": "Table MultiSelect", "label": "Pilot Users", "options": "Isoft Desk Pilot User"},
   {"fieldname": "pilot_roles", "fieldtype": "Table MultiSelect", "label": "Pilot Roles", "options": "Isoft Desk Pilot Role"},
   {"fieldname": "christmas_section", "fieldtype": "Section Break", "label": "Christmas Mode"},
-  {"default": "0", "description": "Snow and a winter village in the sidebar, and snow, the village and lights on the login page, between the two dates.", "fieldname": "christmas_enabled", "fieldtype": "Check", "label": "Enable Christmas Mode"},
-  {"depends_on": "christmas_enabled", "description": "First day shown", "fieldname": "christmas_from", "fieldtype": "Date", "label": "From Date", "mandatory_depends_on": "christmas_enabled"},
+  {"default": "1", "description": "Snow and a winter village in the sidebar, and snow, the village and lights on the login page. Every year from 1 to 31 December, unless both dates below are set.", "fieldname": "christmas_enabled", "fieldtype": "Check", "label": "Enable Christmas Mode"},
+  {"depends_on": "christmas_enabled", "description": "Optional, for one season only. Empty: 1 December", "fieldname": "christmas_from", "fieldtype": "Date", "label": "From Date"},
   {"fieldname": "christmas_column", "fieldtype": "Column Break"},
-  {"depends_on": "christmas_enabled", "description": "Last day shown", "fieldname": "christmas_to", "fieldtype": "Date", "label": "To Date", "mandatory_depends_on": "christmas_enabled"}
+  {"depends_on": "christmas_enabled", "description": "Optional, for one season only. Empty: 31 December", "fieldname": "christmas_to", "fieldtype": "Date", "label": "To Date"}
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-18 14:00:00.000000",
+ "modified": "2026-12-18 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "ISOFT Desk",
  "name": "Isoft Desk Settings",
