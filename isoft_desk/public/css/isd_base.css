@@ -1,0 +1,354 @@
+/* ISOFT Desk base: interface changes that used to live in our copy of Frappe core
+   (moved here on 2026-12-30, values unchanged). Loads before the other isd_ files.
+
+   Selectors use :where(body.isd-on): it limits the rule to the new desk without
+   adding weight, so a rule here ranks exactly as it did inside core's own CSS and
+   other apps' styles still win over it. */
+
+html.isd-on {
+	--navbar-height: 52px;
+
+	--border-radius-sm: 5px;
+	--border-radius: 7px;
+	--border-radius-md: 10px;
+	--border-radius-lg: 14px;
+
+	--shadow-sm: 0px 1px 2px rgba(25, 39, 52, 0.04), 0px 1px 3px rgba(25, 39, 52, 0.06);
+	--shadow-base: 0px 2px 6px rgba(25, 39, 52, 0.06), 0px 1px 3px rgba(25, 39, 52, 0.08);
+	--shadow-md: 0px 10px 20px rgba(25, 39, 52, 0.08), 0px 3px 6px rgba(25, 39, 52, 0.05);
+	--shadow-lg: 0px 20px 32px rgba(25, 39, 52, 0.12), 0px 6px 14px rgba(25, 39, 52, 0.06), 0px 1px 4px rgba(25, 39, 52, 0.04);
+}
+
+/* ---- full-width pages use the whole window ---- */
+@media (min-width: 768px) {
+	body.isd-on.full-width .container {
+		width: 100%;
+	}
+}
+
+/* ---- top bar: 52px, level with the sidebar's logo row ---- */
+:where(body.isd-on) .navbar {
+	height: 52px;
+}
+
+:where(body.isd-on) .navbar .navbar-nav .nav-link {
+	display: flex;
+	align-items: center;
+	padding: 6px;
+	border-radius: var(--border-radius);
+	color: var(--text-muted);
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+:where(body.isd-on) .navbar .navbar-nav .nav-link:hover,
+:where(body.isd-on) .navbar .navbar-nav .nav-link:focus,
+:where(body.isd-on) .navbar .navbar-nav .show > .nav-link {
+	background-color: var(--fg-hover-color);
+	color: var(--text-color);
+}
+
+:where(body.isd-on) .navbar .vertical-bar {
+	height: 20px;
+	margin-left: var(--margin-sm);
+	border-right: 1px solid var(--border-color);
+}
+
+:where(body.isd-on) .navbar .nav-item {
+	margin-left: var(--margin-sm);
+}
+
+:where(body.isd-on) .search-bar {
+	max-width: 360px;
+}
+
+:where(body.isd-on) .search-bar svg {
+	stroke: var(--text-muted);
+}
+
+:where(body.isd-on) .search-bar .awesomplete {
+	--awesomebar-shadow: var(--shadow-base);
+}
+
+:where(body.isd-on) .search-bar .awesomplete input {
+	height: 32px;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+/* ---- dropdown menus ---- */
+:where(body.isd-on) .dropdown-menu {
+	padding: 5px;
+	border-color: var(--border-color);
+	border-radius: var(--border-radius-md);
+	box-shadow: var(--shadow-md);
+}
+
+:where(body.isd-on) .dropdown-item {
+	border-radius: var(--border-radius-sm);
+	transition: background-color 100ms ease, color 100ms ease;
+}
+
+/* ---- Link and Dynamic Link fields: the value reads as a link ---- */
+:where(body.isd-on) .frappe-control:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) .control-input input:not(:focus),
+:where(body.isd-on) .frappe-control:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) .control-value,
+:where(body.isd-on) .frappe-control:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) .control-value a {
+	color: var(--primary);
+	font-weight: 500;
+	text-overflow: ellipsis;
+}
+
+:where(body.isd-on) .frappe-control:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) .link-btn .btn-open {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px;
+	border-radius: var(--border-radius-sm);
+	color: var(--primary);
+	--icon-stroke: var(--primary);
+}
+
+:where(body.isd-on) .frappe-control:is([data-fieldtype="Link"], [data-fieldtype="Dynamic Link"]) .link-btn .btn-open:hover {
+	background-color: var(--fg-hover-color);
+}
+
+/* ---- lists ---- */
+:where(body.isd-on) .list-row-container {
+	transition: background-color 0.15s ease;
+}
+
+:where(body.isd-on) .list-row-container:has(.list-row-checkbox:checked) {
+	background-color: color-mix(in srgb, var(--primary) 9%, transparent);
+}
+
+:where(body.isd-on) .list-row {
+	transition: background-color 0.15s ease, color 0.2s;
+}
+
+:where(body.isd-on) .list-row:hover:not(.list-row-head) {
+	background-color: var(--fg-hover-color);
+}
+
+:where(body.isd-on) .list-row-head {
+	background-color: var(--highlight-color);
+	color: var(--text-muted);
+}
+
+:where(body.isd-on) .list-row-head .list-row-col a,
+:where(body.isd-on) .list-row-head .list-subject a {
+	color: var(--text-muted);
+}
+
+/* only the rows scroll in these views (isd_list.js sizes them): the header stays in
+   view, and the filters' suggestions open above it */
+:where(body.isd-on) .isd-list .list-row-head {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+}
+
+:where(body.isd-on) .page-form {
+	position: relative;
+	z-index: 3;
+}
+
+/* the bulk action bar (isd_bulk_bar.js) */
+.list-bulk-bar {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 10px 8px 18px;
+	background: var(--fg-color);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-full);
+	box-shadow: var(--shadow-lg);
+	animation: isd-bulk-bar-in 150ms ease;
+}
+
+.list-bulk-bar .bulk-count {
+	font-weight: 600;
+	color: var(--text-color);
+	white-space: nowrap;
+}
+
+.list-bulk-bar .bulk-actions {
+	display: flex;
+	gap: 6px;
+}
+
+.list-bulk-bar .bulk-action-btn {
+	border-radius: var(--border-radius);
+	white-space: nowrap;
+}
+
+.list-bulk-bar .bulk-action-btn.bulk-danger {
+	color: var(--text-on-red);
+	background-color: var(--bg-red);
+}
+
+.list-bulk-bar .bulk-clear {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	border-radius: var(--border-radius);
+	color: var(--text-muted);
+	cursor: pointer;
+}
+
+.list-bulk-bar .bulk-clear:hover {
+	background: var(--fg-hover-color);
+	color: var(--text-color);
+}
+
+@keyframes isd-bulk-bar-in {
+	from {
+		opacity: 0;
+		transform: translate(-50%, 12px);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+}
+
+/* ---- dashboard cards ---- */
+:where(body.isd-on) .widget-group .widget-group-head {
+	padding-bottom: var(--margin-sm);
+	margin-bottom: var(--margin-md);
+	border-bottom: 1px solid var(--border-color);
+}
+
+:where(body.isd-on) .widget-group .widget-group-head .widget-group-title {
+	margin-bottom: 0;
+}
+
+:where(body.isd-on) .widget-group :is(.grid-col-1, .grid-col-2, .grid-col-3) {
+	align-items: start;
+}
+
+:where(body.isd-on) .widget {
+	position: relative;
+	overflow: hidden;
+	padding: 16px;
+	border: 1px solid var(--border-color);
+	box-shadow: none;
+	transition: box-shadow 150ms ease, transform 150ms ease, border-color 150ms ease;
+}
+
+:where(body.isd-on) .widget::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 3px;
+	background: linear-gradient(to right, #00aeef, #30e3ff);
+}
+
+:where(body.isd-on) .widget.widget-shadow:hover {
+	border-color: transparent;
+}
+
+:where(body.isd-on) .widget.number-widget-box:hover {
+	box-shadow: var(--shadow-base);
+	border-color: transparent;
+	transform: translateY(-2px);
+}
+
+/* number cards keep core's 500 */
+:where(body.isd-on) .widget:where(:not(.number-widget-box)) .widget-head .widget-label .widget-title {
+	font-weight: 600;
+}
+
+/* number cards: the figure on top, its trend and period below */
+:where(body.isd-on) .widget.number-widget-box {
+	height: 132px;
+	padding: var(--padding-md);
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content {
+	flex-direction: column;
+	justify-content: normal;
+	gap: var(--margin-sm);
+	padding-top: var(--padding-lg);
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .number {
+	font-weight: 700;
+	font-size: 28px;
+	line-height: 1.1;
+	color: var(--heading-color);
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .card-stats {
+	flex-direction: row;
+	align-items: center;
+	gap: var(--margin-sm);
+	color: inherit;
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .percentage-stat-area {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 2px 9px;
+	border-radius: var(--border-radius-full);
+	font-size: var(--text-sm);
+	font-weight: 600;
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .percentage-stat-area .indicator-pill-round {
+	display: inline-flex;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	background: transparent !important;
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .percentage-stat-area .indicator-pill-round .icon-xs {
+	width: 10px;
+	height: 10px;
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .percentage-stat-area .percentage-stat {
+	margin-left: 0;
+	vertical-align: baseline;
+	font-weight: 600;
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .stat-period {
+	margin-top: 0;
+	font-size: var(--text-xs);
+	color: var(--text-muted);
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .green-stat .percentage-stat-area {
+	background-color: var(--bg-green);
+	color: var(--text-on-green);
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .green-stat use {
+	stroke: var(--text-on-green);
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .red-stat .percentage-stat-area {
+	background-color: var(--bg-red);
+	color: var(--text-on-red);
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .red-stat use {
+	stroke: var(--text-on-red);
+}
+
+:where(body.isd-on) .widget.number-widget-box .widget-body .widget-content .grey-stat .percentage-stat-area {
+	background-color: var(--control-bg);
+	color: var(--text-muted);
+}

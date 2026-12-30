@@ -25,6 +25,8 @@ def _boot_session(bootinfo):
 
 	bootinfo.isoft_desk = {
 		"active": True,
+		# the release number the Command Center reads too
+		"version": getattr(frappe, "ISOFT_VERSION", None) or "",
 		"groups": build_groups(get_desk_sidebar_items()),
 		"rail_routes": RAIL_ROUTES,
 		"hidden_routes": HIDDEN_ROUTES,

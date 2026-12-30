@@ -44,10 +44,10 @@
 			this.$side = $(`
 				<aside class="isd-sidebar" aria-label="${esc(t("Main navigation"))}">
 					<div class="isd-head">
-						<a class="isd-brand-link" href="/app/home" title="ISOFT ERP v${esc(frappe.boot.version || "")}">
+						<a class="isd-brand-link" href="/app/home" title="ISOFT ERP v${esc(conf.version || "")}">
 							<img class="isd-logo-full" src="/assets/isoft_desk/images/isoft_erp_logo.png" alt="ISOFT ERP">
 							<img class="isd-logo-mark" src="/assets/isoft_desk/images/isoft_mark.png" alt="ISOFT ERP">
-							${frappe.boot.version ? `<span class="isd-version">v${esc(frappe.boot.version)}</span>` : ""}
+							${conf.version ? `<span class="isd-version">v${esc(conf.version)}</span>` : ""}
 						</a>
 					</div>
 					<div class="isd-search">

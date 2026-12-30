@@ -1,0 +1,542 @@
+/* ISOFT login vault: the doors, the enterprise core and the login card. Moved
+   here from Frappe core's login.scss on 2026-12-30; www/login.html adds the
+   markup around core's own login form. Loads after core's login.css.
+   isd_login.css holds the light variant. */
+html,
+body {
+	background-color: #05070b;
+	height: 100%;
+	overflow: hidden;
+}
+
+.isoft-login-root {
+	--border-radius-sm: 5px;
+	--border-radius: 7px;
+	--border-radius-md: 10px;
+	--border-radius-lg: 14px;
+}
+
+.isoft-login-root .page-card-head img {
+	max-height: 72px;
+	max-width: 70%;
+	margin: 0 auto var(--margin-lg);
+	display: block;
+}
+
+.isoft-login-root .page-card-head h4 {
+	font-size: var(--text-md) !important;
+	font-weight: 500;
+	opacity: 0;
+	animation: isoft-fade 0.6s ease 0.9s forwards;
+}
+
+@keyframes isoft-fade {
+	to { opacity: 1; }
+}
+
+.isoft-login-root {
+	position: relative;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+.isoft-login-root > div:not(.isoft-vault) {
+	position: relative;
+	z-index: 10;
+	width: 100%;
+}
+
+.isoft-vault {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	z-index: 1;
+	background: #05070b;
+}
+
+/* ---------- ISOFT ERP core (revealed as the doors open) ---------- */
+.vault-interior {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: radial-gradient(1000px 620px at 50% 45%, rgba(93, 180, 230, 0.1), transparent 60%), linear-gradient(180deg, #060a12, #0a1120);
+	opacity: 0;
+	transform: scale(1.04);
+	transition: opacity 1.1s ease 0.2s, transform 1.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.vault-interior .vi-glow {
+	position: absolute;
+	left: 50%;
+	top: 45%;
+	width: 520px;
+	height: 520px;
+	transform: translate(-50%, -50%);
+	background: radial-gradient(closest-side, rgba(93, 180, 230, 0.28), transparent 70%);
+	filter: blur(10px);
+	animation: core-breathe 3.6s ease-in-out infinite;
+}
+.vault-interior .vi-gridlines {
+	position: absolute;
+	inset: 0;
+	opacity: 0.5;
+	background: linear-gradient(rgba(93, 180, 230, 0.07) 1px, transparent 1px) 0 0/100% 46px, linear-gradient(90deg, rgba(93, 180, 230, 0.07) 1px, transparent 1px) 0 0/46px 100%;
+	-webkit-mask: radial-gradient(circle at 50% 45%, #000 0%, transparent 70%);
+	mask: radial-gradient(circle at 50% 45%, #000 0%, transparent 70%);
+}
+.vault-interior .vi-core {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 45%;
+	transform: translateY(-50%);
+	text-align: center;
+}
+.vault-interior .vi-title {
+	display: block;
+	font-size: 3rem;
+	font-weight: 800;
+	letter-spacing: 6px;
+	color: #d6f0ff;
+	text-shadow: 0 0 32px rgba(93, 180, 230, 0.6);
+}
+.vault-interior .vi-sub {
+	display: block;
+	margin-top: 12px;
+	font-family: ui-monospace, Menlo, Consolas, monospace;
+	letter-spacing: 4px;
+	font-size: 12px;
+	color: rgba(169, 224, 255, 0.7);
+}
+
+/* ------------------------------ Doors ------------------------------- */
+.vault-doors {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+}
+
+.vault-door {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 50.5%;
+	overflow: hidden;
+	will-change: transform;
+	transition: transform 1.3s cubic-bezier(0.76, 0, 0.24, 1);
+	background: linear-gradient(100deg, #0c1015 0%, #161c25 46%, #1c232e 50%, #161c25 54%, #0c1015 100%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 3px);
+	box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.6);
+}
+.vault-door::before {
+	content: "";
+	position: absolute;
+	inset: 22px;
+	border: 1px solid rgba(120, 155, 190, 0.12);
+	border-radius: 10px;
+	box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.4);
+	pointer-events: none;
+}
+.vault-door.left {
+	left: 0;
+	border-right: 1px solid rgba(93, 180, 230, 0.22);
+}
+.vault-door.right {
+	right: 0;
+	border-left: 1px solid rgba(93, 180, 230, 0.22);
+}
+
+/* circuit traces (SVG in % space, thin uniform stroke) — route to the core */
+.door-traces {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.trace {
+	fill: none;
+	stroke: rgba(120, 160, 200, 0.22);
+	stroke-width: 1.4;
+	vector-effect: non-scaling-stroke;
+	stroke-dasharray: 4 7;
+	animation: trace-flow 7s linear infinite;
+}
+
+@keyframes trace-flow {
+	to {
+		stroke-dashoffset: -110;
+	}
+}
+/* module chips — placed on the OUTER part of each door (clear of the card) */
+.mod-node {
+	position: absolute;
+	left: 7%;
+	width: 40%;
+	max-width: 210px;
+	transform: translateY(-50%);
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 8px 11px;
+	border-radius: 11px;
+	background: linear-gradient(160deg, rgba(28, 42, 60, 0.82), rgba(14, 22, 34, 0.85));
+	border: 1px solid rgba(140, 180, 215, 0.32);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 20px rgba(0, 0, 0, 0.35);
+	backdrop-filter: blur(2px);
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vault-door.right .mod-node {
+	left: auto;
+	right: 7%;
+}
+
+.mn-icon {
+	flex-shrink: 0;
+	width: 22px;
+	height: 22px;
+	color: #a4d1f0;
+	display: flex;
+}
+.mn-icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+.mn-label {
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.2px;
+	color: #dbe8f6;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* ---------------------- Enterprise Core (hub) ----------------------- */
+.enterprise-core {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 150px;
+	height: 150px;
+	transform: translate(-50%, -50%);
+	z-index: 4;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.core-disc {
+	position: absolute;
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 50% 38%, #ddf3ff, #4aa8e0 45%, #123146 100%);
+	box-shadow: 0 0 26px rgba(74, 168, 224, 0.55), inset 0 0 18px rgba(0, 0, 0, 0.45);
+}
+
+.core-glow {
+	position: absolute;
+	width: 150px;
+	height: 150px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(74, 168, 224, 0.3), transparent 62%);
+	animation: core-breathe 3.6s ease-in-out infinite;
+}
+
+.core-ring {
+	position: absolute;
+	border-radius: 50%;
+	border: 1px solid rgba(120, 180, 220, 0.32);
+}
+.core-ring.r1 {
+	width: 100px;
+	height: 100px;
+}
+.core-ring.r2 {
+	width: 134px;
+	height: 134px;
+	border-style: dashed;
+	animation: core-spin 20s linear infinite;
+}
+
+.core-label {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 50%;
+	transform: translateX(-50%);
+	text-align: center;
+	font-size: 10px;
+	letter-spacing: 3px;
+	line-height: 1.35;
+	color: #9fc4de;
+	white-space: nowrap;
+}
+
+@keyframes core-breathe {
+	0%, 100% {
+		transform: scale(1);
+		opacity: 0.55;
+	}
+	50% {
+		transform: scale(1.12);
+		opacity: 0.9;
+	}
+}
+@keyframes core-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+/* login sections in front */
+.isoft-login-root .for-login .page-card,
+.isoft-login-root .for-email-login .page-card,
+.isoft-login-root .for-forgot .page-card,
+.isoft-login-root .for-signup .page-card {
+	background-color: rgba(13, 20, 33, 0.66) !important;
+	backdrop-filter: blur(18px) saturate(140%);
+	-webkit-backdrop-filter: blur(18px) saturate(140%);
+	border: 1px solid rgba(93, 180, 230, 0.32);
+	border-radius: var(--border-radius-lg);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), 0 0 60px rgba(93, 180, 230, 0.12);
+	color: #dcebfa;
+}
+.isoft-login-root .for-login .page-card h4, .isoft-login-root .for-login .page-card .isoft-subtitle,
+.isoft-login-root .for-email-login .page-card h4,
+.isoft-login-root .for-email-login .page-card .isoft-subtitle,
+.isoft-login-root .for-forgot .page-card h4,
+.isoft-login-root .for-forgot .page-card .isoft-subtitle,
+.isoft-login-root .for-signup .page-card h4,
+.isoft-login-root .for-signup .page-card .isoft-subtitle {
+	color: #cfe3f5 !important;
+}
+.isoft-login-root .for-login .page-card input[type=text], .isoft-login-root .for-login .page-card input[type=email], .isoft-login-root .for-login .page-card input[type=password],
+.isoft-login-root .for-email-login .page-card input[type=text],
+.isoft-login-root .for-email-login .page-card input[type=email],
+.isoft-login-root .for-email-login .page-card input[type=password],
+.isoft-login-root .for-forgot .page-card input[type=text],
+.isoft-login-root .for-forgot .page-card input[type=email],
+.isoft-login-root .for-forgot .page-card input[type=password],
+.isoft-login-root .for-signup .page-card input[type=text],
+.isoft-login-root .for-signup .page-card input[type=email],
+.isoft-login-root .for-signup .page-card input[type=password] {
+	background-color: rgba(255, 255, 255, 0.06) !important;
+	color: #eaf6ff !important;
+	border: 1px solid rgba(93, 180, 230, 0.2) !important;
+}
+.isoft-login-root .for-login .page-card ::placeholder,
+.isoft-login-root .for-email-login .page-card ::placeholder,
+.isoft-login-root .for-forgot .page-card ::placeholder,
+.isoft-login-root .for-signup .page-card ::placeholder {
+	color: #7f9bb3 !important;
+}
+.isoft-login-root .for-login .page-card .field-icon path,
+.isoft-login-root .for-email-login .page-card .field-icon path,
+.isoft-login-root .for-forgot .page-card .field-icon path,
+.isoft-login-root .for-signup .page-card .field-icon path {
+	stroke: #7f9bb3;
+}
+.isoft-login-root .for-login .page-card .toggle-password, .isoft-login-root .for-login .page-card .forgot-password-message > *,
+.isoft-login-root .for-email-login .page-card .toggle-password,
+.isoft-login-root .for-email-login .page-card .forgot-password-message > *,
+.isoft-login-root .for-forgot .page-card .toggle-password,
+.isoft-login-root .for-forgot .page-card .forgot-password-message > *,
+.isoft-login-root .for-signup .page-card .toggle-password,
+.isoft-login-root .for-signup .page-card .forgot-password-message > * {
+	color: #9fc4de;
+}
+.isoft-login-root .for-login .page-card .btn-login, .isoft-login-root .for-login .page-card .btn-primary,
+.isoft-login-root .for-email-login .page-card .btn-login,
+.isoft-login-root .for-email-login .page-card .btn-primary,
+.isoft-login-root .for-forgot .page-card .btn-login,
+.isoft-login-root .for-forgot .page-card .btn-primary,
+.isoft-login-root .for-signup .page-card .btn-login,
+.isoft-login-root .for-signup .page-card .btn-primary {
+	box-shadow: 0 0 20px rgba(93, 180, 230, 0.4);
+}
+
+.isoft-login-root .sign-up-message {
+	color: #9fb4c7;
+}
+
+/* --------------------------- Login sequence ------------------------- */
+/* scanning: circuits fire sequentially toward the core, core pulses */
+.isoft-login-root.vault-scanning .trace {
+	stroke: #6cc0f0;
+	stroke-width: 2;
+	stroke-dasharray: 8 220;
+	stroke-dashoffset: 220;
+	filter: drop-shadow(0 0 3px rgba(108, 192, 240, 0.8));
+	animation: trace-send 0.7s ease forwards;
+}
+.isoft-login-root.vault-scanning .trace.t1 {
+	animation-delay: 0s;
+}
+.isoft-login-root.vault-scanning .mod-node.t1 {
+	animation: node-lit 0.5s ease forwards;
+	animation-delay: 0s;
+}
+.isoft-login-root.vault-scanning .trace.t2 {
+	animation-delay: 0.09s;
+}
+.isoft-login-root.vault-scanning .mod-node.t2 {
+	animation: node-lit 0.5s ease forwards;
+	animation-delay: 0.09s;
+}
+.isoft-login-root.vault-scanning .trace.t3 {
+	animation-delay: 0.18s;
+}
+.isoft-login-root.vault-scanning .mod-node.t3 {
+	animation: node-lit 0.5s ease forwards;
+	animation-delay: 0.18s;
+}
+.isoft-login-root.vault-scanning .trace.t4 {
+	animation-delay: 0.27s;
+}
+.isoft-login-root.vault-scanning .mod-node.t4 {
+	animation: node-lit 0.5s ease forwards;
+	animation-delay: 0.27s;
+}
+.isoft-login-root.vault-scanning .trace.t5 {
+	animation-delay: 0.36s;
+}
+.isoft-login-root.vault-scanning .mod-node.t5 {
+	animation: node-lit 0.5s ease forwards;
+	animation-delay: 0.36s;
+}
+.isoft-login-root.vault-scanning .trace.t6 {
+	animation-delay: 0.45s;
+}
+.isoft-login-root.vault-scanning .mod-node.t6 {
+	animation: node-lit 0.5s ease forwards;
+	animation-delay: 0.45s;
+}
+.isoft-login-root.vault-scanning .core-glow {
+	animation: core-flare 0.85s ease 0.45s both;
+}
+.isoft-login-root.vault-scanning .core-disc {
+	animation: core-flash 0.85s ease 0.45s both;
+}
+
+@keyframes trace-send {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes node-lit {
+	to {
+		border-color: rgba(120, 200, 245, 0.9);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 22px rgba(93, 180, 230, 0.55);
+	}
+}
+@keyframes core-flare {
+	0% {
+		transform: scale(1);
+		opacity: 0.6;
+	}
+	45% {
+		transform: scale(1.7);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(1.2);
+		opacity: 0.85;
+	}
+}
+@keyframes core-flash {
+	0% {
+		box-shadow: 0 0 26px rgba(74, 168, 224, 0.55), inset 0 0 18px rgba(0, 0, 0, 0.45);
+	}
+	45% {
+		box-shadow: 0 0 60px rgba(120, 210, 255, 0.95), inset 0 0 18px rgba(0, 0, 0, 0.3);
+	}
+	100% {
+		box-shadow: 0 0 30px rgba(74, 168, 224, 0.6), inset 0 0 18px rgba(0, 0, 0, 0.45);
+	}
+}
+/* open: doors slide apart, dashboard resolves, core + card fade */
+.isoft-login-root.vault-open .vault-door.left {
+	transform: translateX(-100%);
+}
+.isoft-login-root.vault-open .vault-door.right {
+	transform: translateX(100%);
+}
+.isoft-login-root.vault-open .enterprise-core {
+	opacity: 0;
+	transform: translate(-50%, -50%) scale(1.35);
+}
+.isoft-login-root.vault-open .vault-interior {
+	opacity: 1;
+	transform: scale(1);
+}
+.isoft-login-root.vault-open > section {
+	opacity: 0;
+	transform: scale(0.96);
+	transition: opacity 0.55s ease, transform 0.55s ease;
+	pointer-events: none;
+}
+
+/* reduced motion — quick, dignified fade */
+.isoft-login-root.vault-quick .vault-doors, .isoft-login-root.vault-quick .enterprise-core {
+	opacity: 0;
+	transition: opacity 0.4s ease;
+}
+.isoft-login-root.vault-quick .vault-interior {
+	opacity: 1;
+	filter: none;
+}
+.isoft-login-root.vault-quick > section {
+	opacity: 0;
+	transition: opacity 0.4s ease;
+}
+
+/* --------------------------- Responsive ----------------------------- */
+@media (max-width: 900px) {
+	.vault-interior .vi-kpis {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.vault-interior .vi-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+	.mn-label {
+		font-size: 12px;
+	}
+	.mod-node {
+		width: 46%;
+		padding: 6px 8px;
+	}
+	.enterprise-core {
+		width: 120px;
+		height: 120px;
+	}
+	.core-disc {
+		width: 60px;
+		height: 60px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.vault-door, .vault-interior, .enterprise-core {
+		transition: none;
+	}
+	.trace, .core-glow, .core-ring.r2 {
+		animation: none;
+	}
+}
+/* The login page is a locked full-screen gateway — hide all website chrome
+	 (top navbar and the footer, incl. its "Get updates"/newsletter input).
+	 This stylesheet only loads on /login, so it is safely scoped. */
+.navbar,
+.web-footer,
+.web-footer-wrapper,
+.page-footer,
+footer,
+.footer,
+.footer-subscribe,
+.newsletter {
+	display: none !important;
+}

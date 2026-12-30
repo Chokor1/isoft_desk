@@ -196,14 +196,21 @@ boot_session = "isoft_desk.boot.boot_session"
 app_include_js = [
 	"/assets/isoft_desk/js/isd_core.js",
 	"/assets/isoft_desk/js/isd_theme_memory.js",
+	"/assets/isoft_desk/js/isd_icons.js",
+	"/assets/isoft_desk/js/isd_print.js",
 	"/assets/isoft_desk/js/isd_shell.js",
 	"/assets/isoft_desk/js/isd_workspace.js",
+	"/assets/isoft_desk/js/isd_palette.js",
+	"/assets/isoft_desk/js/isd_bulk_bar.js",
 	"/assets/isoft_desk/js/isd_list.js",
 	"/assets/isoft_desk/js/isd_form.js",
 	"/assets/isoft_desk/js/isd_report.js",
 	"/assets/isoft_desk/js/isd_christmas.js",
 ]
 app_include_css = [
+	# first: it stands in for rules that used to be part of core's own CSS
+	"/assets/isoft_desk/css/isd_base.css",
+	"/assets/isoft_desk/css/isd_palette.css",
 	"/assets/isoft_desk/css/isd_tokens.css",
 	"/assets/isoft_desk/css/isd_shell.css",
 	"/assets/isoft_desk/css/isd_workspace.css",
@@ -217,7 +224,10 @@ app_include_css = [
 	"/assets/isoft_desk/css/isd_christmas.css",
 ]
 
-# Login page: light or dark from the last desk session in this browser.
+# Core's print page without its PDF button.
+page_js = {"print": "public/js/isd_print_page.js"}
+
+# Login page (www/login.html): light or dark from the last desk session in this browser.
 update_website_context = ["isoft_desk.login_theme.update_website_context"]
 web_include_css = [
 	"/assets/isoft_desk/css/isd_login.css",

@@ -67,7 +67,7 @@
 		return `<span class="indicator ${indicator[1]} isd-status-xs">${frappe.utils.escape_html(__(indicator[0]))}</span>`;
 	};
 
-	// the table fills the window, so the floating bulk-action bar (core edit, fixed
+	// the table fills the window, so the floating bulk-action bar (isd_bulk_bar.js, fixed
 	// 24px from the bottom) would cover the paging footer; while it shows, the list
 	// makes room for it and core sizes the rows again
 	const update_bulk_bar = list_proto.update_bulk_bar;
@@ -88,9 +88,8 @@
 	// the card ends a small margin above the window's bottom edge whatever the
 	// rows: the part that shows (rows, the "nothing found" message or the Report
 	// view grid's scroll area) stretches or shrinks to fill the room left. Core's
-	// sizing measures scrollHeight, which is never below the window, so a short
-	// list stopped at 240px; and the Report view grid used a fixed calc(100vh - 250px)
-	// that ignored the toolbar, so its card ran past the window
+	// Report view grid uses a fixed calc(100vh - 250px) that ignores the toolbar, so
+	// its card ran past the window
 	const FIT_MARGIN = 16;
 
 	function fit_to_window(list) {
@@ -128,7 +127,7 @@
 				fit_to_window(list);
 			});
 		};
-		// core's resize handler, after_render and the bulk bar call this name
+		// the bulk bar (and an older core's own handlers) call this name
 		list.set_result_height = list.isd_fit;
 		$(window).on(`resize.isd_fit_${frappe.scrub(list.doctype)}_${list.view_name}`, list.isd_fit);
 		if (window.ResizeObserver) {
@@ -139,7 +138,15 @@
 		list.isd_fit();
 	}
 
-	// the List view sets up core's own sizing after the filter area: take the name back
+	const after_render = list_proto.after_render;
+	list_proto.after_render = function (...args) {
+		const out = after_render.apply(this, args);
+		this.isd_fit && this.isd_fit();
+		return out;
+	};
+
+	// a core from before the 2026-12-30 cleanup sizes the rows itself, after the filter
+	// area: take the name back
 	const setup_scrollable_result = list_proto.setup_scrollable_result;
 	if (setup_scrollable_result) {
 		list_proto.setup_scrollable_result = function (...args) {

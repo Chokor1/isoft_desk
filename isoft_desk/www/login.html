@@ -1,0 +1,109 @@
+{#- The ISOFT login: core's own login page with the vault drawn around its form.
+	Core keeps every form, field and sign-in rule. A core that still carries the
+	vault itself (our Frappe before the 2026-12-30 cleanup) is shown as it is. -#}
+{% extends "frappe/www/login.html" %}
+
+{% block head_include %}
+<!-- the first paint is already the vault, without the website's own header and footer -->
+<style>
+	html, body { background: #05070b !important; height: 100%; overflow: hidden !important; }
+	.navbar, .web-footer, .web-footer-wrapper, .page-footer, footer, .footer,
+	.footer-subscribe, .newsletter { display: none !important; }
+</style>
+{{ super() }}
+<link type="text/css" rel="stylesheet" href="/assets/isoft_desk/css/isd_vault.css?ver={{ build_version }}">
+{% endblock %}
+
+{% block page_content %}
+{%- set core_page = super() -%}
+{%- if "isoft-login-root" in core_page -%}
+{{ core_page }}
+{%- else -%}
+<div class="isoft-login-root">
+	<div class="isoft-vault" aria-hidden="true">
+
+		<!-- ISOFT ERP core revealed as the doors open (no fake dashboard) -->
+		<div class="vault-interior">
+			<div class="vi-glow"></div>
+			<div class="vi-gridlines"></div>
+			<div class="vi-core">
+				<span class="vi-title">ISOFT&nbsp;ERP</span>
+				<span class="vi-sub">ENTERPRISE CORE · ONLINE</span>
+			</div>
+		</div>
+
+		<!-- Enterprise gateway doors -->
+		<div class="vault-doors">
+			<div class="vault-door left">
+				<svg class="door-traces" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="trace t1" d="M45 13 H55 V50 H100"/><path class="trace t2" d="M45 27.5 H55 V50 H100"/><path class="trace t3" d="M45 42 H55 V50 H100"/><path class="trace t4" d="M45 56.5 H55 V50 H100"/><path class="trace t5" d="M45 71 H55 V50 H100"/><path class="trace t6" d="M45 85.5 H55 V50 H100"/></svg>
+				<div class="mod-node t1" style="top:13%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H7"/></svg></span><span class="mn-label">Finance</span></div><div class="mod-node t2" style="top:27.5%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20"/></svg></span><span class="mn-label">Accounting</span></div><div class="mod-node t3" style="top:42%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M2 3h3l2.3 12a1 1 0 0 0 1 .8h8a1 1 0 0 0 1-.8L21 7H6"/></svg></span><span class="mn-label">Procurement</span></div><div class="mod-node t4" style="top:56.5%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></span><span class="mn-label">Inventory</span></div><div class="mod-node t5" style="top:71%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6l6 4v11H3z"/></svg></span><span class="mn-label">Manufacturing</span></div><div class="mod-node t6" style="top:85.5%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span class="mn-label">Sales</span></div>
+			</div>
+			<div class="vault-door right">
+				<svg class="door-traces" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="trace t1" d="M55 18 H45 V50 H0"/><path class="trace t2" d="M55 35 H45 V50 H0"/><path class="trace t3" d="M55 52 H45 V50 H0"/><path class="trace t4" d="M55 69 H45 V50 H0"/><path class="trace t5" d="M55 86 H45 V50 H0"/></svg>
+				<div class="mod-node t1" style="top:18%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 5.2a3 3 0 0 1 0 5.6M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></span><span class="mn-label">CRM</span></div><div class="mod-node t2" style="top:35%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9.5" r="2.4"/><path d="M8 17.5a4 4 0 0 1 8 0"/></svg></span><span class="mn-label">Human Resources</span></div><div class="mod-node t3" style="top:52%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h14V9H5a2 2 0 0 1-2-2z"/></svg></span><span class="mn-label">Payroll</span></div><div class="mod-node t4" style="top:69%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M9.5 13l2 2 3.5-3.5"/></svg></span><span class="mn-label">Projects</span></div><div class="mod-node t5" style="top:86%"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 20V10M11 20V5M16 20v-7"/></svg></span><span class="mn-label">Analytics</span></div>
+			</div>
+
+			<!-- Enterprise Core (authentication hub) at the seam -->
+			<div class="enterprise-core">
+				<span class="core-ring r1"></span>
+				<span class="core-ring r2"></span>
+				<span class="core-glow"></span>
+				<span class="core-disc"></span>
+				<span class="core-label">ENTERPRISE<br>CORE</span>
+			</div>
+		</div>
+	</div>
+
+	{{ core_page }}
+</div>
+{%- endif -%}
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script>
+// After a successful login the vault opens, then the usual redirect follows.
+(function () {
+	var mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+	var reduced = mq && mq.matches;
+	function go(url) { window.location.href = url; }
+
+	window.ISOFTVault = {
+		open: function (redirectUrl) {
+			var root = document.querySelector(".isoft-login-root");
+			var btn = document.querySelector(".btn-login");
+			if (btn) { btn.setAttribute("disabled", "disabled"); }
+
+			// tell the Desk to show a dark ISOFT cover over its boot splash,
+			// so there is no white "second page" flash after the vault.
+			try { sessionStorage.setItem("isoft_booting", String(Date.now())); } catch (e) {}
+
+			if (!root || reduced) { return go(redirectUrl); }
+
+			// 1) circuits illuminate toward the core + core pulse (~800ms)
+			root.classList.add("vault-scanning");
+			// 2) doors slide apart, dashboard resolves
+			setTimeout(function () {
+				root.classList.remove("vault-scanning");
+				root.classList.add("vault-open");
+			}, 820);
+			// 3) single redirect once the doors have opened
+			setTimeout(function () { go(redirectUrl); }, 820 + 1450);
+		}
+	};
+})();
+
+(function () {
+	var handlers = window.login && login.login_handlers;
+	if (!handlers || !handlers[200]) return;
+	var core_success = handlers[200];
+	handlers[200] = function (data) {
+		if (!data || data.message !== "Logged In") return core_success.apply(this, arguments);
+		login.set_status('{{ _("Success") }}', "green");
+		window.ISOFTVault.open(
+			frappe.utils.sanitise_redirect(frappe.utils.get_url_arg("redirect-to")) || data.home_page
+		);
+	};
+})();
+</script>
+{% endblock %}
