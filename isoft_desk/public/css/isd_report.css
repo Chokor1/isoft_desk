@@ -229,6 +229,56 @@ body.isd-on .isd-qr .form-message {
 	color: var(--isd-ink-3);
 }
 
+/* ---- grid scrollbars: always visible, a thumb you can grab ----
+   Frappe's `* { scrollbar-width: thin; scrollbar-color }` makes Chrome (121+)
+   ignore every ::-webkit-scrollbar rule and draw its native thin bar. On
+   Windows 11 that bar is an overlay that fades out when the mouse stops, and on
+   a long report (General Ledger, thousands of rows) its thumb is a dot a few
+   pixels high in grey on grey: the scrollbar looks gone. Resetting the two
+   properties hands the grid back to the styled bar below, which Chrome always
+   draws and whose thumb never gets shorter than 48px. Firefox keeps its own
+   full-width bar. */
+body.isd-on .datatable .dt-scrollable {
+	scrollbar-width: auto;
+	scrollbar-color: auto;
+}
+
+body.isd-on .datatable .dt-scrollable::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+body.isd-on .datatable .dt-scrollable::-webkit-scrollbar-track,
+body.isd-on .datatable .dt-scrollable::-webkit-scrollbar-corner {
+	background: var(--gray-100, #f4f5f6);
+}
+
+body.isd-on .datatable .dt-scrollable::-webkit-scrollbar-thumb {
+	min-height: 48px;
+	min-width: 48px;
+	background: var(--gray-500, #a8a8a8);
+	border: 2px solid var(--gray-100, #f4f5f6);
+	border-radius: 6px;
+}
+
+body.isd-on .datatable .dt-scrollable::-webkit-scrollbar-thumb:hover {
+	background: var(--gray-600, #7c7c7c);
+}
+
+[data-theme="dark"] body.isd-on .datatable .dt-scrollable::-webkit-scrollbar-track,
+[data-theme="dark"] body.isd-on .datatable .dt-scrollable::-webkit-scrollbar-corner {
+	background: var(--gray-800, #2b2b2b);
+}
+
+[data-theme="dark"] body.isd-on .datatable .dt-scrollable::-webkit-scrollbar-thumb {
+	background: var(--gray-500, #a8a8a8);
+	border-color: var(--gray-800, #2b2b2b);
+}
+
+[data-theme="dark"] body.isd-on .datatable .dt-scrollable::-webkit-scrollbar-thumb:hover {
+	background: var(--gray-400, #c0c0c0);
+}
+
 /* ---- phones: one filter per row, chips wrap ---- */
 @media (max-width: 767.98px) {
 	body.isd-on .isd-qr .layout-main-section > .page-form {
